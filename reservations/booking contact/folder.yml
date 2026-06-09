@@ -1,0 +1,7 @@
+info:
+  name: booking contact
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

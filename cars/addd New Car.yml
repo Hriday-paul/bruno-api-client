@@ -1,0 +1,31 @@
+info:
+  name: addd New Car
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/cars"
+  body:
+    type: multipart-form
+    data:
+      - name: data
+        type: text
+        value: |-
+          {
+              "name": "BMW - 2025",
+              "car_type": "Sedan",
+              "passanger_capacity": 6,
+              "driverId": 4
+          }
+      - name: photos
+        type: file
+        value:
+          - /C:/Users/hrido/Downloads/download (4).jpeg
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,26 @@
+info:
+  name: social login
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{base_url}}/auth/social-login"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"email\" : \"xyz@gmail.com\",\r
+
+      \    \"image\" : \"https://google.com\",\r
+
+      \    \"first_name\" : \"xyz\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,163 @@
+info:
+  name: create user
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/auth/create"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"name\" : \"Temp User\",\r
+
+      \    \"phone\" : \"+8801823456789\",\r
+
+      \    \"email\" : \"xyz@gmail.com\", //optional\r
+
+      \    \"password\" : \"123456\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: validation error
+    request:
+      url: "{{base_url}}/auth/create"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"name\" : \"XYZ\",\r
+
+          \    \"email\" : \"moyadax382@claspira.com\",\r
+
+          \    \"password\" : \"123456\",\r
+
+          \    \"contact\" : \"01777777\", //optional\r
+
+          \    \"address\" : \"Dhaka, Bangladesh\", //optional\r
+
+          \    \"date_of_birth\" : \"15-11-2003\" //optional\r
+
+          }"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "75"
+        - name: ETag
+          value: W/"4b-H4p2OWZHbZj3KnJ5siZu5POB784"
+        - name: Date
+          value: Sat, 31 May 2025 14:50:42 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "message": "Please fill all valid input",
+              "errors": [
+                  "password is required"
+              ]
+          }
+  - name: success
+    request:
+      url: "{{base_url}}/auth/create"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"name\" : \"XYZ\",\r
+
+          \    \"email\" : \"lacaj27230@eduhed.com\",\r
+
+          \    \"password\" : \"123456\",\r
+
+          \    \"contact\" : \"01777777\", //optional\r
+
+          \    \"address\" : \"Dhaka, Bangladesh\", //optional\r
+
+          \    \"date_of_birth\" : \"15-11-2003\" //optional\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "781"
+        - name: ETag
+          value: W/"30d-93zudpPvo5hJTgh2w3Db+bJDsQs"
+        - name: Date
+          value: Sat, 31 May 2025 15:12:42 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "user register successfully",
+              "data": {
+                  "user": {
+                      "verification": {
+                          "otp": 0,
+                          "status": false
+                      },
+                      "_id": "683b1c672b66e6487fcfca71",
+                      "email": "dafew359147@claspira.com",
+                      "__v": 0,
+                      "address": "Dhaka, Bangladesh",
+                      "bio": "",
+                      "contact": "01777777",
+                      "createdAt": "2025-05-31T15:12:39.764Z",
+                      "date_of_birth": "15-11-2003",
+                      "image": "",
+                      "isDeleted": false,
+                      "isverified": false,
+                      "name": "XYZ",
+                      "password": "$2b$15$.YWhFyuWs20meuzRIbLoKeNwie5YmImrgptfJbj.zmFQQJbkHv3qK",
+                      "role": "user",
+                      "status": 1,
+                      "updatedAt": "2025-05-31T15:12:39.764Z"
+                  },
+                  "otpToken": {
+                      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRhZmV3MzU5MTQ3QGNsYXNwaXJhLmNvbSIsInVzZXJJZCI6IjY4M2IxYzY3MmI2NmU2NDg3ZmNmY2E3MSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQ4NzA0MzU5LCJleHAiOjE3NDg3MDQ1Mzl9.QDM5eaQ12j7sBOaGHohPcUimamYK6joSOfqWSoBIY5s"
+                  }
+              }
+          }

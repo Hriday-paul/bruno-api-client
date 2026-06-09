@@ -1,0 +1,17 @@
+info:
+  name: connect account
+  type: http
+  seq: 1
+
+http:
+  method: PATCH
+  url: "{{base_url}}/stripe/connect"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE5LCJyb2xlIjoiRHJpdmVyIiwiaWF0IjoxNzcxMzI4ODgxLCJleHAiOjE3NzE5MzM2ODF9.uSS86NKD1D-7NW-VVWww4ABFoQ770vlD2Gj-lWNHW6g
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

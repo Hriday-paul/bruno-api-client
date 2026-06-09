@@ -1,0 +1,295 @@
+info:
+  name: all users
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{base_url}}/users?page=1&limit=50"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: role
+      value: "5"
+      type: query
+      disabled: true
+    - name: searchTerm
+      value: IllianaCase
+      type: query
+      disabled: true
+    - name: limit
+      value: "50"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: success
+    request:
+      url: "{{base_url}}/users?limit=10&page=1"
+      method: GET
+      params:
+        - name: limit
+          value: "10"
+          type: query
+        - name: page
+          value: "1"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "4468"
+        - name: ETag
+          value: W/"1174-qDfa7APhR6G50afTRDjUN8xQ+RE"
+        - name: Date
+          value: Wed, 05 Feb 2025 11:09:17 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Users retrive successfully",
+              "data": {
+                  "data": [
+                      {
+                          "verification": {
+                              "otp": 0,
+                              "status": false
+                          },
+                          "isDeleted": false,
+                          "_id": "67a32adb1b0db01f40605b85",
+                          "name": "sss",
+                          "email": "223hridoychandrapaul10@gmail.com",
+                          "image": "",
+                          "role": "4",
+                          "school_admin": "67a311b9e6e95b7392ad10d2",
+                          "isverified": false,
+                          "status": 1,
+                          "createdAt": "2025-02-05T09:09:47.512Z",
+                          "updatedAt": "2025-02-05T09:09:47.512Z",
+                          "__v": 0
+                      },
+                      {
+                          "verification": {
+                              "otp": 0,
+                              "status": false
+                          },
+                          "isDeleted": false,
+                          "_id": "67a315b415ae3ae5726a7c89",
+                          "name": "HridayPaul",
+                          "email": "11hridoychandrapaul10@gmail.com",
+                          "image": "",
+                          "role": "4",
+                          "school_admin": "67a311b9e6e95b7392ad10d2",
+                          "isverified": false,
+                          "status": 1,
+                          "createdAt": "2025-02-05T07:39:32.336Z",
+                          "updatedAt": "2025-02-05T07:39:32.336Z",
+                          "__v": 0
+                      },
+                      {
+                          "verification": {
+                              "otp": 0,
+                              "expiresAt": "2025-02-05T07:26:21.006Z",
+                              "status": true
+                          },
+                          "isDeleted": false,
+                          "_id": "67a311b9e6e95b7392ad10d2",
+                          "email": "norako9804@eluxeer.com",
+                          "__v": 0,
+                          "contact": "01777777",
+                          "createdAt": "2025-02-05T07:22:32.629Z",
+                          "image": "",
+                          "isverified": true,
+                          "job_role": "Principle",
+                          "name": "XYZ",
+                          "password": "$2b$15$2ddqJoGEKQmrJqBL9etkY.JMkhL6TcMLveg51MIlR86.yvY1hDtJK",
+                          "role": "3",
+                          "school": "Bdcalling high school",
+                          "status": 1,
+                          "updatedAt": "2025-02-05T07:23:21.007Z"
+                      },
+                      {
+                          "verification": {
+                              "otp": 0,
+                              "expiresAt": "2025-02-02T03:47:47.828Z",
+                              "status": true
+                          },
+                          "isDeleted": false,
+                          "_id": "679ee9fa92a8b0de2e357dc4",
+                          "email": "sineda6404@andinews.com",
+                          "__v": 0,
+                          "contact": "0188383838",
+                          "createdAt": "2025-02-02T03:43:52.646Z",
+                          "image": "https://aristocar.s3.eu-north-1.amazonaws.com/images/user/profile/569262",
+                          "isverified": true,
+                          "job_role": "Assistence teacher",
+                          "name": "Mr. Jasim",
+                          "password": "$2b$12$EfsbKB7Ec.uK4uY9VwJoEeU3CoJkCtS5qbe8t5KK9JbhtyFHTO./G",
+                          "role": "2",
+                          "school": "Bdcalling govt. school",
+                          "status": 1,
+                          "updatedAt": "2025-02-02T06:00:02.342Z"
+                      },
+                      {
+                          "verification": {
+                              "otp": 0,
+                              "status": true
+                          },
+                          "isDeleted": false,
+                          "_id": "679e208492550066058888ce",
+                          "email": "kayeyi6501@rykone.com",
+                          "__v": 0,
+                          "contact": "+14944692384",
+                          "createdAt": "2025-02-01T13:24:18.383Z",
+                          "image": "",
+                          "isverified": true,
+                          "job_role": "",
+                          "name": "Karly",
+                          "password": "$2b$12$qki6zzAiOkwPn/fvvPJHTudyjSceysdmOZvVcyX0MdboF.9pDP56e",
+                          "role": "2",
+                          "school": "",
+                          "status": 1,
+                          "updatedAt": "2025-02-01T13:29:05.523Z"
+                      },
+                      {
+                          "verification": {
+                              "otp": 0,
+                              "expiresAt": "2025-02-01T13:15:19.825Z",
+                              "status": true
+                          },
+                          "isDeleted": false,
+                          "_id": "679e1d8e92550066058888cd",
+                          "email": "voral17470@numerobo.com",
+                          "__v": 0,
+                          "contact": "+13677391886",
+                          "createdAt": "2025-02-01T13:11:40.977Z",
+                          "image": "",
+                          "isverified": true,
+                          "job_role": "",
+                          "name": "Briar",
+                          "password": "$2b$15$vtjeuFrhCpmyYLqqXNITR.CWUud10fjrdRAMjMMi9r07wOAxoL2..",
+                          "role": "2",
+                          "school": "",
+                          "status": 1,
+                          "updatedAt": "2025-02-01T13:12:19.826Z"
+                      },
+                      {
+                          "verification": {
+                              "otp": "697408",
+                              "expiresAt": "2025-02-01T13:00:26.427Z",
+                              "status": false
+                          },
+                          "isDeleted": false,
+                          "_id": "679e1a3892550066058888cc",
+                          "email": "misife9963@numerobo.com",
+                          "__v": 0,
+                          "contact": "+8801820921815",
+                          "createdAt": "2025-02-01T12:57:26.320Z",
+                          "image": "",
+                          "isverified": false,
+                          "job_role": "",
+                          "name": "Logan",
+                          "password": "$2b$15$ZqpPXvJu5Gc1DLgzbKSYo.0HxR2H8itMY/cuntnsSvT7roYTBjIJG",
+                          "role": "2",
+                          "school": "",
+                          "status": 1,
+                          "updatedAt": "2025-02-01T12:57:26.427Z"
+                      },
+                      {
+                          "verification": {
+                              "otp": "132171",
+                              "expiresAt": "2025-02-01T12:55:48.056Z",
+                              "status": false
+                          },
+                          "isDeleted": false,
+                          "_id": "679e192192550066058888cb",
+                          "email": "pimima1075@kuandika.com",
+                          "__v": 0,
+                          "contact": "+8801820921814",
+                          "createdAt": "2025-02-01T12:52:47.946Z",
+                          "image": "",
+                          "isverified": false,
+                          "job_role": "",
+                          "name": "Laith",
+                          "password": "$2b$15$9m8WMPaDl8d0AhjObbfmnus9PwLmUIvnVN2/bLIA4Q9VaKPiI5B/e",
+                          "role": "2",
+                          "school": "",
+                          "status": 1,
+                          "updatedAt": "2025-02-01T12:52:48.057Z"
+                      },
+                      {
+                          "verification": {
+                              "otp": "324563",
+                              "expiresAt": "2025-02-01T12:52:08.789Z",
+                              "status": false
+                          },
+                          "isDeleted": false,
+                          "_id": "679e184692550066058888ca",
+                          "email": "namemon954@rykone.com",
+                          "__v": 0,
+                          "contact": "+8801820921815",
+                          "createdAt": "2025-02-01T12:49:08.675Z",
+                          "image": "",
+                          "isverified": false,
+                          "job_role": "",
+                          "name": "Rashad",
+                          "password": "$2b$15$ngaP2CiH9qfPlDY/xLe1FuczfUtKcUcG60YCPcbykle6uAUKCuwEe",
+                          "role": "2",
+                          "school": "",
+                          "status": 1,
+                          "updatedAt": "2025-02-01T12:49:08.792Z"
+                      },
+                      {
+                          "verification": {
+                              "otp": "467657",
+                              "expiresAt": "2025-02-01T13:01:33.993Z",
+                              "status": false
+                          },
+                          "isDeleted": false,
+                          "_id": "679de57730d7258a0daa93a3",
+                          "email": "bonek98746@kuandika.com",
+                          "image": "",
+                          "role": "2",
+                          "isverified": true,
+                          "status": 1,
+                          "createdAt": "2025-02-01T09:12:23.352Z",
+                          "updatedAt": "2025-02-01T12:58:33.995Z",
+                          "__v": 0,
+                          "contact": "+8801820921814",
+                          "job_role": "",
+                          "name": "Odysseus",
+                          "password": "$2b$12$bYCbRXWfkIb34q6eyhXEmexIXJzmXVEvNEnK4yAJCctRpGOUjkSdW",
+                          "school": ""
+                      }
+                  ],
+                  "meta": {
+                      "page": 1,
+                      "limit": 10,
+                      "total": 32,
+                      "totalPage": 4
+                  }
+              }
+          }

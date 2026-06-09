@@ -1,0 +1,70 @@
+info:
+  name: refresh token
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/auth/refresh"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"refreshToken\" : \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODUzZmRmNmYwNWUzYjdkMGUzNDA0MzgiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTMxODUwOTcsImV4cCI6MTc1NTc3NzA5N30.QCwoyS76cZ7F41FsBUoUbtt_jhY1hgF-Wjbn4QkgANA\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: New Request
+    request:
+      url: "{{base_url}}/auth/refresh"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"refreshToken\" : \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2Nzk5YTdmZDljNjM2MTBmYzExMjNkOTUiLCJyb2xlIjoiMSIsImlhdCI6MTczODEyOTY3NCwiZXhwIjoxNzY5NjY1Njc0fQ.9n24o7VYNdfsI8VYetDuvlRKUJgAazU0NkRKex2pqJI\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "490"
+        - name: ETag
+          value: W/"1ea-3V7xYFws51HJyELmfM2+SsvhMnQ"
+        - name: Date
+          value: Wed, 29 Jan 2025 05:48:11 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Access token retrieved successfully",
+              "data": {
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2Nzk5YTdmZDljNjM2MTBmYzExMjNkOTUiLCJyb2xlIjoiMSIsImlhdCI6MTczODEyOTY5MSwiZXhwIjoxNzQwNzIxNjkxfQ.B7vzq7NX7mhX_7YB5gAoXCV-bAhTI5smuNwG493_xQM",
+                  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2Nzk5YTdmZDljNjM2MTBmYzExMjNkOTUiLCJyb2xlIjoiMSIsImlhdCI6MTczODEyOTY5MSwiZXhwIjoxNzY5NjY1NjkxfQ.25f9jah5XjBQj8bd10aNh2Ed4xL9Ffd5NtkwwBVDKxw"
+              }
+          }

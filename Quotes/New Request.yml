@@ -1,0 +1,21 @@
+info:
+  name: New Request
+  type: http
+  seq: 3
+
+http:
+  method: PATCH
+  url: "{{base_url}}/quotes/decline/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzcwNzE2NDYxLCJleHAiOjE3NzEzMjEyNjF9.JmHDDc_IoarvpwyPjgRCBj4mjG-CJtfM5fOeZ3S9bHs
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

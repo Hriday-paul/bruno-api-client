@@ -1,0 +1,20 @@
+info:
+  name: notifications
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/notifications"
+  body:
+    type: text
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzY3NzY2MjQ2LCJleHAiOjE3NjgzNzEwNDZ9.956zalEepkWfZwLj9TwoeQSDiFPmH57St7p4GH76n_c
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

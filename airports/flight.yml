@@ -1,0 +1,47 @@
+info:
+  name: flight
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: https://aeroapi.flightaware.com/aeroapi/schedules/2026-05-19/2026-05-20?include_codeshares=false&destination=KLAX&airline=AA
+  headers:
+    - name: x-apikey
+      value: EGFHwzfiuXnWsRrPv1MuY1ATGPAvAUsL
+  params:
+    - name: airport
+      value: ""
+      type: query
+      disabled: true
+    - name: origin
+      value: EGLL
+      type: query
+      disabled: true
+    - name: include_codeshares
+      value: "false"
+      type: query
+    - name: destination
+      value: KLAX
+      type: query
+    - name: start
+      value: 2026-05-20
+      type: query
+      disabled: true
+    - name: end
+      value: 2026-06-20
+      type: query
+      disabled: true
+    - name: airline
+      value: AA
+      type: query
+    - name: flight_number
+      value: "3"
+      type: query
+      disabled: true
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

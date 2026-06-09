@@ -1,0 +1,18 @@
+opencollection: 1.0.0
+
+info:
+  name: Backend
+
+request:
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjM0LCJyb2xlIjoiVXNlciIsImlhdCI6MTc4MDY0MzQ2NSwiZXhwIjoxNzgxMjQ4MjY1fQ.z1c1HR3VmwlzbcHCYoPfGavlacUik6rVb2Lrapx_9oc
+  variables:
+    - name: base_url
+      value: http://10.10.10.9:3700/api
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

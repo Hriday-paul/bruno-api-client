@@ -1,0 +1,18 @@
+info:
+  name: add card
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/payments/add-card"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

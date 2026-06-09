@@ -1,0 +1,25 @@
+info:
+  name: unfriends
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{base_url}}/users/unfriends?limit=10&searchTerm=H&page=1"
+  params:
+    - name: limit
+      value: "10"
+      type: query
+    - name: searchTerm
+      value: H
+      type: query
+    - name: page
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

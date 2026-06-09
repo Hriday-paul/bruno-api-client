@@ -1,0 +1,18 @@
+info:
+  name: mark read
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{base_url}}/notifications/make-read/685245eeac74638d80c36c3d"
+  body:
+    type: text
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

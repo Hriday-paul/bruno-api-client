@@ -1,0 +1,124 @@
+info:
+  name: verify-otp
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/auth/verify-otp"
+  headers:
+    - name: token
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzYyNzA3MTc1LCJleHAiOjE3NjI3MDczNTV9.a3p-xA8lw9M9lrfeMyEDhTpOkyU4WpHnjFHG_-p_POw
+  body:
+    type: json
+    data: "{\r\n    \"otp\" : \"587382\"\r\n}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: expired-session
+    request:
+      url: "{{base_url}}/auth/verify-otp"
+      method: POST
+      headers:
+        - name: token
+          value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImhyaWRveWNoYW5kcmFwYXVsMTBAZ21haWwuY29tIiwidXNlcklkIjoiNjc5OWMzN2E3YTcxMTY0YzBjNTE0NGE4IiwiaWF0IjoxNzM4MTMwMjk4LCJleHAiOjE3MzgxMzA0Nzh9.wk6tUF8NLhG0mpMu-wcVt9WEvxlDIopI4yfXWPDkUJ4
+      body:
+        type: json
+        data: "{\r\n    \"otp\" : \"228328\"\r\n}"
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "941"
+        - name: ETag
+          value: W/"3ad-TEigVjK5XF9fSKVQGC70Cyp8LA0"
+        - name: Date
+          value: Wed, 29 Jan 2025 06:01:32 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Session has expired. Please try to submit OTP within 3 minute",
+              "errorSources": [
+                  {
+                      "path": "",
+                      "message": "Session has expired. Please try to submit OTP within 3 minute"
+                  }
+              ],
+              "err": {
+                  "statusCode": 403
+              },
+              "stack": "Error: Session has expired. Please try to submit OTP within 3 minute\n    at D:\\Hriday-dev\\bobo_backend\\src\\modules\\otp\\otp.service.ts:26:11\n    at Generator.next (<anonymous>)\n    at D:\\Hriday-dev\\bobo_backend\\src\\modules\\otp\\otp.service.ts:8:71\n    at new Promise (<anonymous>)\n    at __awaiter (D:\\Hriday-dev\\bobo_backend\\src\\modules\\otp\\otp.service.ts:4:12)\n    at Object.verifyOtp (D:\\Hriday-dev\\bobo_backend\\src\\modules\\otp\\otp.service.ts:13:65)\n    at D:\\Hriday-dev\\bobo_backend\\src\\modules\\otp\\otp.controller.ts:9:36\n    at Generator.next (<anonymous>)\n    at D:\\Hriday-dev\\bobo_backend\\src\\modules\\otp\\otp.controller.ts:8:71\n    at new Promise (<anonymous>)"
+          }
+  - name: verify-otp
+    request:
+      url: "{{base_url}}/auth/verify-otp"
+      method: POST
+      headers:
+        - name: token
+          value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRhdXNpZnJpdHUxQGdtYWlsLmNvbSIsInVzZXJJZCI6IjY3ZmQwYWYzNDQ2M2Q1MzQ4OTdjNzRkMiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQ0NjQyOTA2LCJleHAiOjE3NDQ2NDMwODZ9.jsx52PFramX9wIXN7lj-XyNgadGEK8OELZtzZLXjyk0
+      body:
+        type: json
+        data: "{\r\n    \"otp\" : \"247958\"\r\n}"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "427"
+        - name: ETag
+          value: W/"1ab-uJhpKT+niQvCXld5NirCSYd96pE"
+        - name: Date
+          value: Mon, 14 Apr 2025 15:03:39 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "OTP verified successfully",
+              "data": {
+                  "user": {
+                      "_id": "67fd0af34463d534897c74d2",
+                      "email": "tausifritu1@gmail.com",
+                      "name": "Tausif Ahmed",
+                      "role": "user"
+                  },
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRhdXNpZnJpdHUxQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwidXNlcklkIjoiNjdmZDBhZjM0NDYzZDUzNDg5N2M3NGQyIiwiaWF0IjoxNzQ0NjQzMDE5LCJleHAiOjE3NDUyNDc4MTl9._MDqFclgWkwDv6vV5Mf-fmg6CluDjNGb6CFs1xsm458"
+              }
+          }

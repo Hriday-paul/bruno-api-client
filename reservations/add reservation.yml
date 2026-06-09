@@ -1,0 +1,150 @@
+info:
+  name: add reservation
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/reservations"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"order_type\": \"To the airport\",\r
+
+      \    \"trip_type\": \"ROUND\", //ROUND, HOURLY\r
+
+      \    \"details\": \"Airport pickup, early morning flight\",\r
+
+      \    \"passenger_count\": 1,\r
+
+      \    \"trip_note\": \"Please call when you arrive\",\r
+
+      \    \"vehicle_type\": \"Sedan\", // \"Private\", \"Tesla\", \"Sedan\", \"Sub\"\r
+
+      \    \"pickup_date\": \"2026-01-27\",\r
+
+      \    \"pickup_time\": \"T13:00:00Z\",\r
+
+      \    \"pickup_address\": \"Banani, Dhaka\",\r
+
+      \    \"pickup_arrival_airport\": \"\",\r
+
+      \    \"pickup_airline\": \"\",\r
+
+      \    \"pickup_flight\": \"\",\r
+
+      \    \"pickup_lat\": 33.6410623,\r
+
+      \    \"pickup_long\": -117.8965502,\r
+
+      \    \"pickup_flightData\": {}, //-----------new field---------\r
+
+      \    // \"dropff_date\": \"2025-01-20\",\r
+
+      \    // \"dropff_time\": \"06:30 AM\",\r
+
+      \    \"dropff_address\": \"Hazrat Shahjalal International Airport\",\r
+
+      \    \"dropff_arrival_airport\": \"\",\r
+
+      \    \"dropff_airline\": \"\",\r
+
+      \    \"dropff_flight\": \"\",\r
+
+      \    \"dropff_lat\": 33.94250107,\r
+
+      \    \"dropff_long\": -118.4079971,\r
+
+      \    \"dropff_flightData\": {}, //-----------new field---------\r
+
+      \r
+
+      \    // \"otherStops\": [\r
+
+      \    //     {\r
+
+      \    //         \"date\": \"2026-04-10\",\r
+
+      \    //         \"address\": \"123 Main Street, Cityville\",\r
+
+      \    //         \"lat\": 40.7128,\r
+
+      \    //         \"lng\": -74.0060,\r
+
+      \    //         \"arrival_airport\": \"\",\r
+
+      \    //         \"airline\": \"\",\r
+
+      \    //         \"flight\": \"\",\r
+
+      \    //         \"flightData\": {}\r
+
+      \    //     }\r
+
+      \    // ],\r
+
+      \r
+
+      \    \"carry_on\": 1,\r
+
+      \    \"checked\": 1,\r
+
+      \    \"oversize\": 0,\r
+
+      \    \"comment\": \"Customer prepaid via app\",\r
+
+      \    \"booking_contactId\": 1,\r
+
+      \r
+
+      \    \"return\": {\r
+
+      \        \"pickup_date\": \"2025-07-15T14:00:00.000Z\",\r
+
+      \        \"pickup_time\": \"14:00\",\r
+
+      \        \"pickup_address\": \"350 5th Ave, New York, NY 10118\",\r
+
+      \        \"pickup_lat\": 33.94250107,\r
+
+      \        \"pickup_long\": -118.4079971,\r
+
+      \        \"pickup_arrival_airport\": \"\",\r
+
+      \        \"pickup_airline\": \"\",\r
+
+      \        \"pickup_flight\": \"\",\r
+
+      \r
+
+      \        \"dropff_date\": \"2025-07-15T16:00:00.000Z\",\r
+
+      \        \"dropff_time\": \"16:00\",\r
+
+      \        \"dropff_address\": \"JFK International Airport, Queens, NY 11430\",\r
+
+      \        \"dropff_lat\": 33.6410623,\r
+
+      \        \"dropff_long\": -117.8965502,\r
+
+      \        \"dropff_arrival_airport\": \"\",\r
+
+      \        \"dropff_airline\": \"\",\r
+
+      \        \"dropff_flight\": \"\",\r
+
+      \r
+
+      \        \"otherStops\": []\r
+
+      \    }\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

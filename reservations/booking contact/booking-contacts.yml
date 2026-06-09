@@ -1,0 +1,32 @@
+info:
+  name: booking-contacts
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{base_url}}/booking-contacts"
+  headers:
+    - name: x-api-key
+      value: ccc
+      disabled: true
+  body:
+    type: text
+    data: "{\r
+
+      \    \"first_name\" : \"Jamil Khan\",\r
+
+      \    \"last_name\" : \"\",\r
+
+      \    \"email\": \"\",\r
+
+      \    \"phone\" : \"01892814892\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

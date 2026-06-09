@@ -1,0 +1,26 @@
+info:
+  name: make payment
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/payments/make-payment"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"reservationId\" : 225,\r
+
+      \    \"paymentMethodId\" : \"pm_1TQJmKBD0v7tblZ3eisIWVao\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQwLCJyb2xlIjoiVXNlciIsImlhdCI6MTc3NzE3NjQ2MSwiZXhwIjoxNzc3NzgxMjYxfQ.9qaKfE8REQCNeQ9Zwua6k9Cd7EMhg3EC4YvkNj1eNSA
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

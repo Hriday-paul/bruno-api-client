@@ -1,0 +1,21 @@
+info:
+  name: completed reservations
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{base_url}}/reservations/my-bookings"
+  headers:
+    - name: x-api-key
+      value: ccc
+      disabled: true
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsInJvbGUiOiJVc2VyIiwiaWF0IjoxNzY5NTExODI2LCJleHAiOjE3NzAxMTY2MjZ9.156Bx4IdHKx2gateFxqHgNdYDge1vGwu3PjA15y4Puc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

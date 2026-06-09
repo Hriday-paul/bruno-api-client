@@ -1,0 +1,34 @@
+info:
+  name: pre-messages
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/messages/pre-messages/4?page=1&limit=40"
+  headers:
+    - name: limit
+      value: ""
+      disabled: true
+    - name: page
+      value: ""
+      disabled: true
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: limit
+      value: "40"
+      type: query
+  body:
+    type: text
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsInJvbGUiOiJEcml2ZXIiLCJpYXQiOjE3NjkwNTQzNDUsImV4cCI6MTc2OTY1OTE0NX0.iXbC6ev_Yef1CD7ZpDCGPJz1EP11g9P9VUdy1_Yf6QA
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

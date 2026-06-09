@@ -1,0 +1,162 @@
+info:
+  name: login user
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/auth/login"
+  headers:
+    - name: x-api-key
+      value: ccc
+      disabled: true
+  body:
+    type: json
+    data: "{\r
+
+      \    \"phone\" : \"+4915210899596\",\r
+
+      \    \"password\" : \"123456\"\r
+
+      \    // \"fcmToken\" : \"d5jD4Dl8QoatebpP6T6YJY:APA91bHzux1mQBrXz75GFiz6Y_Yy-U9OVt6O8WfhaRCJOVoOadVZhHZc2lNACJL2J3LO56vIedRVaDpSK-BeA80AIJguqkwPnVb5xGhUUBrmk-2UgegKAmo\" //optional\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: not-verify
+    request:
+      url: "{{base_url}}/auth/login"
+      method: POST
+      headers:
+        - name: x-api-key
+          value: ccc
+          disabled: true
+      body:
+        type: json
+        data: "{\r
+
+          \    \"email\" : \"hridoychandrapaul.10@gmail.com\",\r
+
+          \    \"password\" : \"123456\"\r
+
+          }"
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "407"
+        - name: ETag
+          value: W/"197-ZPoHQ5KXppeEnqDrPNjOrOG+aBw"
+        - name: Date
+          value: Wed, 29 Jan 2025 05:36:51 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "success": false,
+              "message": "Your account is not verified",
+              "errorSources": [
+                  {
+                      "path": "",
+                      "message": "Your account is not verified"
+                  }
+              ],
+              "err": {
+                  "statusCode": 403
+              },
+              "stack": "Error: Your account is not verified\n    at D:\\Hriday-dev\\bobo_backend\\src\\modules\\auth\\auth.service.ts:59:19\n    at Generator.next (<anonymous>)\n    at fulfilled (D:\\Hriday-dev\\bobo_backend\\src\\modules\\auth\\auth.service.ts:5:58)"
+          }
+  - name: success
+    request:
+      url: "{{base_url}}/auth/login"
+      method: POST
+      headers:
+        - name: x-api-key
+          value: ccc
+          disabled: true
+      body:
+        type: json
+        data: "{\r
+
+          \    \"email\" : \"hifama1469@buides.com\",\r
+
+          \    \"password\" : \"123456\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: X-Powered-By
+          value: Express
+        - name: Cross-Origin-Resource-Policy
+          value: cross-origin
+        - name: Vary
+          value: Origin
+        - name: Access-Control-Allow-Credentials
+          value: "true"
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Content-Length
+          value: "903"
+        - name: ETag
+          value: W/"387-QECaeu/FKA+WmMqnBmed32Nu4p4"
+        - name: Date
+          value: Wed, 09 Apr 2025 12:15:15 GMT
+        - name: Connection
+          value: keep-alive
+        - name: Keep-Alive
+          value: timeout=5
+      body:
+        type: json
+        data: |-
+          {
+              "success": true,
+              "message": "Logged in successfully",
+              "data": {
+                  "user": {
+                      "verification": {
+                          "otp": 0,
+                          "expiresAt": "2025-04-09T12:16:21.036Z",
+                          "status": true
+                      },
+                      "_id": "67f6640edf76d8f72b90effb",
+                      "email": "hifama1469@buides.com",
+                      "__v": 0,
+                      "contact": "01777777",
+                      "createdAt": "2025-04-09T12:11:53.939Z",
+                      "image": "",
+                      "isDeleted": false,
+                      "isverified": true,
+                      "name": "XYZ",
+                      "password": "$2b$15$4geyKWSO68rKIRlp6Yqb7uGVbyGlwi5FlkMKz24esoi/oZ6dhkvN2",
+                      "role": "user",
+                      "status": 1,
+                      "updatedAt": "2025-04-09T12:13:21.036Z"
+                  },
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2Y2NjQwZWRmNzZkOGY3MmI5MGVmZmIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc0NDIwMDkxNSwiZXhwIjoxNzQ0ODA1NzE1fQ.val-F7-TkB_WCGt1BCaE8DPCeZQFdLmC8bYVUinOPK8",
+                  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2N2Y2NjQwZWRmNzZkOGY3MmI5MGVmZmIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc0NDIwMDkxNSwiZXhwIjoxNzQ2NzkyOTE1fQ.VKpXMvhKsNzYDoSCfoEnqQAjCM5g0QJvuyV_pxbchRQ"
+              }
+          }
